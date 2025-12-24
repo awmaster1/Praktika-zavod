@@ -1,0 +1,271 @@
+﻿<Window 
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Флорист" 
+        Height="500" 
+        Width="700"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <Style x:Key="PrimaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#FF3F51B5"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Padding" Value="25,15"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#FF303F9F"/>
+                    <Setter Property="Effect">
+                        <Setter.Value>
+                            <DropShadowEffect BlurRadius="8" ShadowDepth="2" Color="#40000000"/>
+                        </Setter.Value>
+                    </Setter>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="SecondaryButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#FFF5F5F5"/>
+            <Setter Property="Foreground" Value="#FF212121"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+            <Setter Property="Padding" Value="20,12"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#FFE0E0E0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#FFEEEEEE"/>
+                    <Setter Property="BorderBrush" Value="#FFBDBDBD"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="InfoCardStyle" TargetType="Border">
+            <Setter Property="Background" Value="#FFF3F5F7"/>
+            <Setter Property="BorderBrush" Value="#FFE0E0E0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Padding" Value="20"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Background="#FFF9F9F9">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" 
+                Background="#FF4CAF50" 
+                Padding="20,16">
+            <StackPanel>
+                <TextBlock Text="Рабочее место флориста" 
+                           FontSize="22" 
+                           FontWeight="Bold" 
+                           Foreground="White"
+                           VerticalAlignment="Center"/>
+                <TextBlock Text="Обработка и сборка цветочных заказов" 
+                           FontSize="14" 
+                           Foreground="#CCFFFFFF"
+                           Margin="0,5,0,0"
+                           VerticalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Main Content -->
+        <Grid Grid.Row="1" Margin="20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.5*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Main Action Panel -->
+            <Border Grid.Column="0" 
+                    Background="White" 
+                    BorderBrush="#FFE0E0E0" 
+                    BorderThickness="1"
+                    CornerRadius="6"
+                    Margin="0,0,10,0">
+                <StackPanel VerticalAlignment="Center" 
+                            HorizontalAlignment="Center"
+                            Width="350">
+
+                    <!-- Florist Icon -->
+                    <Border Width="100" 
+                            Height="100" 
+                            Background="#FFF1F8E9" 
+                            CornerRadius="50"
+                            BorderBrush="#FFC8E6C9" 
+                            BorderThickness="2"
+                            Margin="0,0,0,30">
+                        <Path Data="M12,3C16.97,3 21,7.03 21,12C21,16.97 16.97,21 12,21C7.03,21 3,16.97 3,12C3,7.03 7.03,3 12,3M12,19C14.76,19 17,16.76 17,14C17,11.24 14.76,9 12,9C9.24,9 7,11.24 7,14C7,16.76 9.24,19 12,19M12,16.5C10.62,16.5 9.5,15.38 9.5,14C9.5,12.62 10.62,11.5 12,11.5C13.38,11.5 14.5,12.62 14.5,14C14.5,15.38 13.38,16.5 12,16.5M6.5,10C5.67,10 5,9.33 5,8.5C5,7.67 5.67,7 6.5,7C7.33,7 8,7.67 8,8.5C8,9.33 7.33,10 6.5,10M17.5,10C16.67,10 16,9.33 16,8.5C16,7.67 16.67,7 17.5,7C18.33,7 19,7.67 19,8.5C19,9.33 18.33,10 17.5,10Z" 
+                              Fill="#FF4CAF50" 
+                              Stretch="Uniform"
+                              Width="60" 
+                              Height="60"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center"/>
+                    </Border>
+
+                    <TextBlock Text="Доступные действия" 
+                               FontSize="18" 
+                               FontWeight="SemiBold"
+                               Margin="0,0,0,25"
+                               HorizontalAlignment="Center"/>
+
+                    <!-- View Orders Button (Primary) -->
+                    <Button x:Name="ViewOrdersFlor"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            Width="280"
+                            Margin="0,0,0,15">
+                        <StackPanel Orientation="Horizontal" 
+                                    HorizontalAlignment="Center">
+                            <Path Data="M9,12H11V15H16V12H18V15C18,16.1 17.1,17 16,17H11C9.9,17 9,16.1 9,15V12M12,2L17,7H13V10H11V7H7L12,2Z" 
+                                  Fill="White" 
+                                  Stretch="Uniform"
+                                  Width="24" 
+                                  Height="24"
+                                  Margin="0,0,12,0"/>
+                            <TextBlock Text="Просмотр активных заказов" 
+                                       FontSize="15"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Status Indicator -->
+                    <Border Style="{StaticResource InfoCardStyle}"
+                            Margin="0,25,0,0">
+                        <StackPanel>
+                            <TextBlock Text="Текущий статус работы:" 
+                                       FontWeight="SemiBold"
+                                       Margin="0,0,0,8"/>
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse Width="10" 
+                                         Height="10" 
+                                         Fill="#FF4CAF50"
+                                         Margin="0,0,8,0"
+                                         VerticalAlignment="Center"/>
+                                <TextBlock Text="Готов к работе" 
+                                           Foreground="#FF555555"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+            <!-- Information Panel -->
+            <Border Grid.Column="1" 
+                    Background="White" 
+                    BorderBrush="#FFE0E0E0" 
+                    BorderThickness="1"
+                    CornerRadius="6"
+                    Margin="10,0,0,0">
+                <StackPanel Margin="20">
+                    <TextBlock Text="Информация" 
+                               FontSize="16" 
+                               FontWeight="SemiBold"
+                               Margin="0,0,0,20"/>
+
+                    <Border Style="{StaticResource InfoCardStyle}"
+                            Margin="0,0,0,15">
+                        <StackPanel>
+                            <TextBlock Text="Обязанности флориста:" 
+                                       FontWeight="SemiBold"
+                                       Margin="0,0,0,8"/>
+                            <TextBlock Text="• Сборка цветочных композиций" 
+                                       Foreground="#FF555555"/>
+                            <TextBlock Text="• Проверка качества материалов" 
+                                       Foreground="#FF555555"/>
+                            <TextBlock Text="• Обновление статусов заказов" 
+                                       Foreground="#FF555555"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource InfoCardStyle}">
+                        <StackPanel>
+                            <TextBlock Text="Ожидаемые функции:" 
+                                       FontWeight="SemiBold"
+                                       Margin="0,0,0,8"/>
+                            <TextBlock Text="• Список активных заказов" 
+                                       Foreground="#FF555555"/>
+                            <TextBlock Text="• Фильтрация по приоритету" 
+                                       Foreground="#FF555555"/>
+                            <TextBlock Text="• Обновление статусов" 
+                                       Foreground="#FF555555"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Style="{StaticResource InfoCardStyle}"
+                            Margin="0,15,0,0"
+                            Background="#FFF3F2FD"
+                            BorderBrush="#FFD1C4E9">
+                        <StackPanel>
+                            <TextBlock Text="Быстрый доступ" 
+                                       FontWeight="SemiBold"
+                                       Margin="0,0,0,8"/>
+                            <TextBlock Text="Нажмите основную кнопку для перехода к списку заказов" 
+                                       Foreground="#FF555555"
+                                       TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Footer -->
+        <Border Grid.Row="2" 
+                Background="White" 
+                BorderBrush="#FFE0E0E0" 
+                BorderThickness="0,1,0,0"
+                Padding="20,12">
+            <Grid>
+                <!-- User Info -->
+                <StackPanel Orientation="Horizontal" 
+                            VerticalAlignment="Center">
+                    <Ellipse Width="32" 
+                             Height="32" 
+                             Fill="#FFE0E0E0"/>
+                    <StackPanel Margin="10,0,0,0">
+                        <TextBlock Text="Флорист" 
+                                   FontWeight="SemiBold"/>
+                        <TextBlock Text="Анна Иванова" 
+                                   Foreground="#FF757575"
+                                   FontSize="12"/>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Logout Button -->
+                <Button x:Name="LogoutFlor"
+                        HorizontalAlignment="Right"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Width="100">
+                    <StackPanel Orientation="Horizontal" 
+                                HorizontalAlignment="Center">
+                        <Path Data="M10.09,15.59L11.5,17L16.5,12L11.5,7L10.09,8.41L12.67,11H3V13H12.67L10.09,15.59ZM19,3H5C3.89,3 3,3.9 3,5V9H5V5H19V19H5V15H3V19C3,20.1 3.9,21 5,21H19C20.1,21 21,20.1 21,19V5C21,3.9 20.1,3 19,3Z" 
+                              Fill="#FF616161" 
+                              Stretch="Uniform"
+                              Width="16" 
+                              Height="16"
+                              Margin="0,0,6,0"/>
+                        <TextBlock Text="Выход" 
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
